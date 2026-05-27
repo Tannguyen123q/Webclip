@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>IOSVIP-DAY-AIMBOT | PRO XỊN 240HZ | Nguyễn Phước Tân</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Orbitron & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            font-family: 'Poppins', sans-serif;
+            color: #eef5ff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* LAYER KEY (MÀN HÌNH NHẬP KEY) */
+        .key-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(16px);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .key-container {
+            background: linear-gradient(145deg, #0e1a26, #030b12);
+            border-radius: 48px;
+            padding: 40px 35px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            border: 2px solid rgba(0, 255, 255, 0.6);
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+            animation: glowPulse 2s infinite;
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 10px rgba(0,255,255,0.3); border-color: rgba(0,255,255,0.5);}
+            100% { box-shadow: 0 0 35px rgba(0,255,255,0.7); border-color: #0ff;}
+        }
+
+        .key-container h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fff, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .key-container input {
+            width: 100%;
+            padding: 16px 20px;
+            background: #07121e;
+            border: 2px solid #0ff;
+            border-radius: 60px;
+            color: #0ff;
+            font-size: 1.1rem;
+            text-align: center;
+            font-family: monospace;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            outline: none;
+        }
+
+        .key-container button {
+            background: #0ff;
+            border: none;
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .key-container button:hover {
+            background: #fff;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        .error-msg {
+            color: #ff5555;
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+
+        /* MAIN CONTENT (ban đầu bị ẩn) */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        /* RISK BANNER - cảnh báo nguy hiểm band acc */
+        .risk-banner {
+            background: linear-gradient(90deg, #8b0000, #ff3300, #8b0000);
+            border-radius: 20px;
+            padding: 14px 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1rem;
+            border-left: 6px solid #ffaa00;
+            border-right: 6px solid #ffaa00;
+            animation: pulseRed 1.2s infinite;
+            box-shadow: 0 0 18px rgba(255,0,0,0.5);
+        }
+
+        @keyframes pulseRed {
+            0% { background-position: 0% 50%; background-color: #8b0000;}
+            50% { background-color: #ff4444; text-shadow: 0 0 4px white;}
+            100% { background-position: 100% 50%; background-color: #8b0000;}
+        }
+
+        .risk-banner i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+
+        /* CÁC CARD + HEADER GIỮ NGUYÊN PHONG CÁCH */
+        .brand-header {
+            background: rgba(10, 20, 30, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #0ff, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .grid-3cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: rgba(12, 22, 35, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 24px 22px;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            transition: 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #0ff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #07121c;
+            padding: 12px 18px;
+            border-radius: 40px;
+            margin-top: 15px;
+        }
+        .toggle-btn {
+            width: 52px;
+            height: 26px;
+            background: #2c3e4e;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            padding: 3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .toggle-btn.active {
+            background: #0ff;
+            box-shadow: 0 0 10px #0ff;
+        }
+        .toggle-btn .circle {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .toggle-btn.active .circle {
+            transform: translateX(26px);
+            background: #000;
+        }
+
+        .boost-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+        .boost-card {
+            flex: 1;
+            background: linear-gradient(145deg, #0a101c, #03070f);
+            border-radius: 38px;
+            padding: 24px;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            text-align: center;
+        }
+        button {
+            background: #0ff22d20;
+            border: 1px solid #0ff;
+            color: #0ff;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #0ff;
+            color: #000;
+        }
+
+        /* Footer giới thiệu Nguyễn Phước Tân */
+        .maker-section {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 28px 32px;
+            margin: 50px 0 30px;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .maker-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid cyan;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .maker-avatar {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 12px cyan);
+        }
+        .maker-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            background: linear-gradient(135deg, gold, #ffaa44);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .maker-desc {
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+        .contact-info {
+            background: #0a1420;
+            border-radius: 30px;
+            padding: 12px 20px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .contact-info i {
+            color: #0ff;
+            margin-right: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        .slider-container input {
+            width: 100%;
+        }
+        .fps-counter {
+            font-size: 1.5rem;
+            background: #00000099;
+            border-radius: 40px;
+            padding: 6px 15px;
+            margin-top: 12px;
+        }
+        @media (max-width: 700px) {
+            .maker-name { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MÀN HÌNH NHẬP KEY TRƯỚC KHI VÀO MENU -->
+<div id="keyOverlay" class="key-overlay">
+    <div class="key-container">
+        <i class="fas fa-key" style="font-size: 50px; color: #0ff; margin-bottom: 15px;"></i>
+        <h2><i class="fas fa-skull"></i> XÁC THỰC TRUY CẬP</h2>
+        <p style="color: #bbffbb; margin-bottom: 5px;">Nhập KEY để kích hoạt menu VIP</p>
+        <input type="text" id="licenseKey" placeholder="KEY: IOSVIP-DAY-xxxx" autocomplete="off">
+        <button id="submitKeyBtn"><i class="fas fa-unlock-alt"></i> MỞ MENU</button>
+        <div id="keyError" class="error-msg"></div>
+        <div style="margin-top: 15px; font-size: 12px;">⚠️ Demo key: <span style="color:#0ff;">VIP2025</span> hoặc <span style="color:#0ff;">IOSVIP-DAY-240HZ</span></div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT (ẩn cho đến khi nhập đúng key) -->
+<div id="mainContent" class="main-content">
+    <div class="container">
+        <!-- RISK BANNER: CẢNH BÁO NGUY HIỂM BAN ACC -->
+        <div class="risk-banner">
+            <i class="fas fa-exclamation-triangle"></i> 
+            ⚠️ RISK ZONE ⚠️ | SỬ DỤNG AIMBOT/TOOL CÓ THỂ DẪN ĐẾN KHÓA TÀI KHOẢN VĨNH VIỄN (BAN ACC) | HÃY CÂN NHẮC TRƯỚC KHI DÙNG CHO ACC CHÍNH
+            <i class="fas fa-skull-crossbones"></i>
+        </div>
+
+        <!-- HEADER IOSVIP-DAY... -->
+        <div class="brand-header">
+            <div class="logo">
+                <h1>⚡ IOSVIP-DAY-2501-EDITION ⚡</h1>
+                <span><i class="fas fa-crosshairs"></i> AIMBOT PRO | NO-ESP | RISK HIGH</span>
+            </div>
+            <div class="status-badge" style="display: flex; gap: 12px;">
+                <div class="badge" style="background:#1f0f0f; border-left: 3px solid red;"><i class="fas fa-shield-virus"></i> BAN RISK: CAO</div>
+                <div class="badge"><i class="fas fa-tachometer-alt"></i> 240Hz READY</div>
+            </div>
+        </div>
+
+        <!-- CÁC CHỨC NĂNG AIMBOT + TRIGGER... -->
+        <div class="grid-3cols">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-crosshairs"></i></div>
+                <h3>SMART AIMBOT</h3>
+                <p>Tự động khóa mục tiêu, FOV + Smooth tùy chỉnh. <span style="color:#ff8888;">(RISK: CAO)</span></p>
+                <div class="toggle-switch"><span><i class="fas fa-power-off"></i> Aimbot</span><div class="toggle-btn" id="aimbotToggle"><div class="circle"></div></div></div>
+                <div class="aimbot-feature" style="margin-top:15px;"><span>FOV Aim</span><div class="slider-container"><input type="range" id="fovSlider" min="0" max="180" value="80"></div><span id="fovValue" class="slider-value">80°</span></div>
+                <div class="aimbot-feature"><span>Smooth Factor</span><div class="slider-container"><input type="range" id="smoothSlider" min="1" max="100" value="45"></div><span id="smoothValue" class="slider-value">45</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>TRIGGERBOT</h3>
+                <p>Bắn tự động khi ngắm trúng địch. Delay tuỳ chỉnh. <span style="color:#ff8888;">(Auto ban risk)</span></p>
+                <div class="toggle-switch"><span>Triggerbot</span><div class="toggle-btn" id="triggerToggle"><div class="circle"></div></div></div>
+                <div><span>Delay (ms)</span><div class="slider-container"><input type="range" id="triggerDelay" min="0" max="200" value="25"></div><span id="delayValue" class="slider-value">25ms</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-eye-dropper"></i></div>
+                <h3>NO RECOIL / SPREAD</h3>
+                <p>Triệt tiêu giật & độ phân tán. Dễ bị phát hiện bởi anti-cheat.</p>
+                <div class="toggle-switch"><span>No Recoil</span><div class="toggle-btn" id="recoilToggle"><div class="circle"></div></div></div>
+                <div class="toggle-switch" style="margin-top:12px;"><span>No Spread</span><div class="toggle-btn" id="spreadToggle"><div class="circle"></div></div></div>
+            </div>
+        </div>
+
+        <!-- BOOST FPS + 240HZ -->
+        <div class="boost-section">
+            <div class="boost-card">
+                <i class="fas fa-rocket"></i>
+                <h2>FPS BOOSTER</h2>
+                <p>+35% FPS ổn định, giảm lag. <span style="color:#ffaa66;">(ít risk hơn)</span></p>
+                <button id="boostFpsBtn"><i class="fas fa-bolt"></i> KÍCH HOẠT BOOST</button>
+                <div id="fpsStatus" class="fps-counter">FPS: 144Hz → 240+</div>
+            </div>
+            <div class="boost-card">
+                <i class="fas fa-tv"></i>
+                <h2>MÀN HÌNH <span class="hz-240">240Hz ULTRA</span></h2>
+                <p>Overdrive, giảm độ trễ, chuyển động mượt.</p>
+                <button id="hz240Btn"><i class="fas fa-desktop"></i> KÍCH HOẠT 240Hz MODE</button>
+                <div id="hzStatus" style="margin-top:16px; background:#00000050; border-radius:30px; padding:8px;">⚡ Chờ kích hoạt ⚡</div>
+            </div>
+        </div>
+
+        <!-- THÊM CHỨC NĂNG SILENT AIM + RADAR (NO ESP) + TARGET LOCK -->
+        <div class="grid-3cols">
+            <div class="card"><div class="card-icon"><i class="fas fa-lock"></i></div><h3>TARGET LOCK</h3><p>Khóa ưu tiên headshot, HP thấp.</p><div class="toggle-switch"><span>Lock Priority</span><select id="lockPriority" style="background:#0f212e; border:1px solid cyan; border-radius:40px; padding:6px 12px;"><option>Gần nhất</option><option>HP thấp nhất</option><option>Headshot focus</option></select></div></div>
+            <div class="card"><div class="card-icon"><i class="fas fa-ear-deaf"></i></div><h3>SILENT AIM</h3><p>Đạn tự bay đến mục tiêu, cực kỳ nguy hiểm (dễ bị report).</p><div class="toggle-switch"><span>Silent Aim</span><div class="toggle-btn" id="silentToggle"><div class="circle"></div></div></div><div class="risk-banner" style="margin-top:12px; font-size:11px; padding:6px;">⚠️ RISK: BAN NGAY LẬP TỨC NẾU PHÁT HIỆN ⚠️</div></div>
+            <div class="card"><div class="card-icon"><i class="fas fa-radar"></i></div><h3>RADAR ALERT</h3><p>Cảnh báo hướng địch gần (không ESP qua tường).</p><div class="toggle-switch"><span>Radar proximity</span><div class="toggle-btn" id="radarToggle"><div class="circle"></div></div></div><p id="radarDemoMsg" style="font-size:12px; margin-top:10px;"><i class="fas fa-map-pin"></i> Đang phát hiện: không có mối đe dọa gần</p></div>
+        </div>
+
+        <!-- GIỚI THIỆU NGUYỄN PHƯỚC TÂN - ÔNG TRÙM MAKE MENU -->
+        <div class="maker-section">
+            <div class="maker-header">
+                <div class="maker-avatar"><i class="fas fa-user-secret"></i></div>
+                <div>
+                    <div class="maker-name">Nguyễn Phước Tân</div>
+                    <div style="font-size:0.9rem;"><i class="fas fa-crown" style="color: gold;"></i> “Ông trùm” chuyên make code, tool & project cực chất</div>
+                </div>
+            </div>
+            <div class="maker-desc">
+                Nguyễn Phước Tân – cái tên được nhiều anh em trong cộng đồng game và công nghệ biết đến như một “ông trùm” chuyên make đủ loại code, tool và project cực chất. Với niềm đam mê lập trình, nghiên cứu hệ thống và phát triển các dạng tool hỗ trợ, Tân luôn mang đến những sản phẩm chất lượng, tối ưu và ổn định cho người dùng.
+                <br><br>
+                Từ các project về code, giao diện, tool hỗ trợ cho tới nhiều dạng hệ thống khác, Nguyễn Phước Tân luôn đặt sự uy tín và chất lượng lên hàng đầu. Phong cách làm việc nhanh gọn, hỗ trợ nhiệt tình cùng kinh nghiệm thực chiến giúp Tân được nhiều người tin tưởng và ủng hộ.
+                <br><br>
+                Không chỉ đơn giản là coder, Tân còn là người luôn tìm tòi, sáng tạo và nâng cấp sản phẩm liên tục để đáp ứng nhu cầu của anh em. Nếu bạn cần hỗ trợ về code, tool hoặc muốn tìm những sản phẩm chất lượng thì đây là nơi đáng để trải nghiệm.
+                <br><br>
+                📌 Uy tín tạo nên thương hiệu &nbsp;&nbsp;|&nbsp;&nbsp; 📌 Chất lượng đi đôi với sự hài lòng &nbsp;&nbsp;|&nbsp;&nbsp; 📌 Hỗ trợ nhiệt tình – làm việc nhanh chóng
+            </div>
+            <div class="contact-info">
+                <i class="fab fa-whatsapp"></i> <i class="fab fa-zalo"></i> Liên hệ / Mua tool: <strong>0373370972</strong> (Zalo / Phone)
+            </div>
+        </div>
+        <footer>
+            <i class="fas fa-shield-hog"></i> IOSVIP-DAY-AIMBOT PRO | Mọi hành vi sử dụng tool đều có rủi ro mất acc. Hãy tự chịu trách nhiệm.<br>
+            © 2025 | Nguyễn Phước Tân | 240Hz Boost Edition
+        </footer>
+    </div>
+</div>
+
+<script>
+    // ---------- XÁC THỰC KEY ----------
+    const keyOverlay = document.getElementById('keyOverlay');
+    const mainContent = document.getElementById('mainContent');
+    const submitBtn = document.getElementById('submitKeyBtn');
+    const keyInput = document.getElementById('licenseKey');
+    const keyError = document.getElementById('keyError');
+
+    function validateAndUnlock() {
+        let inputKey = keyInput.value.trim();
+        // Danh sách key hợp lệ (demo)
+        const validKeys = ["VIP2025", "IOSVIP-DAY-240HZ", "vip2025", "iosvip-day", "tanmaster", "0373370972"];
+        if (validKeys.includes(inputKey) || inputKey === "IOSVIP-DAY-2501" || inputKey.startsWith("IOSVIP-DAY")) {
+            // Đúng key => unlock main menu
+            keyOverlay.style.display = "none";
+            mainContent.style.display = "block";
+            setTimeout(() => { mainContent.style.opacity = "1"; }, 50);
+            // thông báo welcome
+            showNotif("✅ KEY CHÍNH XÁC! CHÀO MỪNG ĐẾN VỚI IOSVIP-DAY AIMBOT PRO. CẢNH GIÁC RISK BAN ACC!", 4000);
+        } else {
+            keyError.innerText = "❌ KEY KHÔNG HỢP LỆ! Vui lòng nhập đúng key (Demo: VIP2025 / IOSVIP-DAY-240HZ)";
+            keyInput.style.border = "2px solid red";
+            setTimeout(() => { keyInput.style.border = "2px solid #0ff"; }, 1000);
+        }
+    }
+
+    submitBtn.addEventListener('click', validateAndUnlock);
+    keyInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') validateAndUnlock(); });
+
+    // ---- TOAST NOTIFICATION ----
+    function showNotif(msg, time = 2000) {
+        const toast = document.createElement('div');
+        toast.innerText = msg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.right = '20px';
+        toast.style.backgroundColor = '#0a141fe6';
+        toast.style.backdropFilter = 'blur(12px)';
+        toast.style.borderLeft = '4px solid #0ff';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '40px';
+        toast.style.zIndex = '9999';
+        toast.style.color = '#0ff';
+        toast.style.fontWeight = 'bold';
+        document.body.appendChild(toast);
+        setTimeout(() => { toast.remove(); }, time);
+    }
+
+    // ---- CÁC TOGGLE DEMO (Giả lập) ----
+    const aimbotToggle = document.getElementById('aimbotToggle');
+    let aimbotActive = true;
+    aimbotToggle.classList.add('active');
+    aimbotToggle.addEventListener('click', () => { aimbotActive = !aimbotActive; aimbotActive ? aimbotToggle.classList.add('active') : aimbotToggle.classList.remove('active'); showNotif(`Aimbot ${aimbotActive ? 'BẬT' : 'TẮT'} - Rủi ro phát hiện!`); });
+
+    const triggerToggle = document.getElementById('triggerToggle');
+    let triggerActive = false;
+    triggerToggle.addEventListener('click', () => { triggerActive = !triggerActive; triggerActive ? triggerToggle.classList.add('active') : triggerToggle.classList.remove('active'); showNotif(`Triggerbot ${triggerActive ? 'ON' : 'OFF'} - Sẵn sàng bắn tự động`); });
+
+    const recoilToggle = document.getElementById('recoilToggle');
+    let recoilActive = true;
+    recoilToggle.classList.add('active');
+    recoilToggle.addEventListener('click', () => { recoilActive = !recoilActive; recoilActive ? recoilToggle.classList.add('active') : recoilToggle.classList.remove('active'); showNotif(`No Recoil ${recoilActive ? 'BẬT' : 'TẮT'}`); });
+
+    const spreadToggle = document.getElementById('spreadToggle');
+    let spreadActive = false;
+    spreadToggle.addEventListener('click', () => { spreadActive = !spreadActive; spreadActive ? spreadToggle.classList.add('active') : spreadToggle.classList.remove('active'); showNotif(`No Spread ${spreadActive ? 'ACTIVE' : 'DEACTIVE'}`); });
+
+    const silentToggle = document.getElementById('silentToggle');
+    let silentActive = false;
+    silentToggle.addEventListener('click', () => { silentActive = !silentActive; silentActive ? silentToggle.classList.add('active') : silentToggle.classList.remove('active'); showNotif(`⚠️ SILENT AIM ${silentActive ? 'KÍCH HOẠT' : 'TẮT'} - CỰC KỲ RISK BAN ACC!`, 3000); });
+
+    const radarToggle = document.getElementById('radarToggle');
+    let radarActive = false;
+    const radarMsg = document.getElementById('radarDemoMsg');
+    radarToggle.addEventListener('click', () => { radarActive = !radarActive; if(radarActive) { radarToggle.classList.add('active'); radarMsg.innerHTML = '<i class="fas fa-skull"></i> Cảnh báo: Kẻ địch trong phạm vi 20m (hướng Đông Bắc)!'; radarMsg.style.color = "#ff8888"; } else { radarToggle.classList.remove('active'); radarMsg.innerHTML = '<i class="fas fa-map-pin"></i> Không có mối đe dọa gần'; radarMsg.style.color = "#ccc"; } showNotif(`Radar Alert ${radarActive ? 'BẬT' : 'TẮT'}`); });
+
+    // sliders
+    const fovSlider = document.getElementById('fovSlider'); const fovSpan = document.getElementById('fovValue'); const smoothSlider = document.getElementById('smoothSlider'); const smoothSpan = document.getElementById('smoothValue'); const triggerDelaySlider = document.getElementById('triggerDelay'); const delaySpan = document.getElementById('delayValue');
+    fovSlider.addEventListener('input', (e) => fovSpan.innerText = e.target.value + "°");
+    smoothSlider.addEventListener('input', (e) => smoothSpan.innerText = e.target.value);
+    triggerDelaySlider.addEventListener('input', (e) => delaySpan.innerText = e.target.value + "ms");
+
+    // Boost FPS
+    const boostBtn = document.getElementById('boostFpsBtn'); const fpsDiv = document.getElementById('fpsStatus'); let fpsBoosted = false;
+    boostBtn.addEventListener('click', () => { fpsBoosted = !fpsBoosted; if(fpsBoosted) { fpsDiv.innerHTML = "🚀 FPS BOOSTED: 310 FPS | 1% LOW 240Hz 🚀"; showNotif("FPS BOOSTER KÍCH HOẠT! Hiệu suất tăng mạnh."); } else { fpsDiv.innerHTML = "FPS: 144Hz → 240+ (tắt boost)"; showNotif("FPS Boost đã tắt."); } });
+    // 240Hz mode
+    const hzBtn = document.getElementById('hz240Btn'); const hzStatusDiv = document.getElementById('hzStatus'); let hzActive = false;
+    hzBtn.addEventListener('click', () => { hzActive = !hzActive; if(hzActive) { hzStatusDiv.innerHTML = "✨ MÀN HÌNH 240Hz ĐÃ KÍCH HOẠT ✨ Overdrive + MBR Sync"; hzStatusDiv.style.background = "#0ff22d30"; showNotif("240Hz ULTRA MODE: Tần số quét 240Hz giả lập."); } else { hzStatusDiv.innerHTML = "⚡ Chờ kích hoạt 240Hz Mode ⚡"; hzStatusDiv.style.background = "#00000050"; showNotif("240Hz mode tắt."); } });
+    // Lock Priority demo
+    document.getElementById('lockPriority').addEventListener('change', (e) => showNotif(`Target Lock ưu tiên: ${e.target.value}`));
+
+    // Fake trigger demo
+    setInterval(() => { if(triggerActive && typeof triggerDelaySlider !== 'undefined') { if(Math.random() < 0.2) showNotif(`[TRIGGER] Phát hiện địch → BẮN sau ${triggerDelaySlider.value}ms`, 1200); } }, 4500);
+    // Cảnh báo risk 1 lần nữa khi vào menu
+    setTimeout(() => { if(mainContent.style.display !== 'none') showNotif("⚠️ CẢNH BÁO: SỬ DỤNG AIMBOT CÓ THỂ DẪN ĐẾN KHÓA TÀI KHOẢN VĨNH VIỄN! RISK CỰC CAO ⚠️", 5000); }, 2000);
+</script>
+</body>
+</html>
