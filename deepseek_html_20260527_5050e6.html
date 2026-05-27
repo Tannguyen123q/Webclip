@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>IOSVIP-DAY | Aimbot Nexus | Snowfall Edition | Nguyễn Phước Tân</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 20% 30%, #0a0c1a, #010101);
+            font-family: 'Inter', sans-serif;
+            color: #eef5ff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* === SNOWFALL EFFECT === */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0.2;
+            }
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Security Bar */
+        .security-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .risk-badge {
+            background: rgba(255, 30, 30, 0.25);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 12px 25px;
+            border-left: 5px solid #ff4444;
+            flex: 2;
+        }
+        .anti-badge {
+            background: rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 12px 25px;
+            border-left: 5px solid #0ff;
+            flex: 2;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        /* Header */
+        .header-glow {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(16px);
+            border-radius: 50px;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+            border: 1px solid rgba(0,255,255,0.4);
+        }
+        /* Card Grid */
+        .grid-nexus {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+        .nexus-card {
+            background: rgba(8, 16, 28, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 24px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: 0.25s;
+        }
+        .nexus-card:hover {
+            transform: translateY(-5px);
+            border-color: cyan;
+            box-shadow: 0 0 30px rgba(0,255,255,0.3);
+        }
+        .toggle-switch {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #07121c;
+            padding: 12px 18px;
+            border-radius: 40px;
+            margin: 12px 0;
+        }
+        .toggle-btn {
+            width: 54px;
+            height: 28px;
+            background: #2c3e4e;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            padding: 3px;
+            cursor: pointer;
+        }
+        .toggle-btn.active { background: #0ff; box-shadow: 0 0 10px #0ff; }
+        .toggle-btn .circle {
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .toggle-btn.active .circle { transform: translateX(26px); background: black; }
+        .slider-ui { margin: 12px 0; }
+        input[type="range"] { width: 100%; background: #1e2f3a; height: 6px; border-radius: 10px; }
+        .glow-btn {
+            background: rgba(0,255,255,0.1);
+            border: 1px solid cyan;
+            color: cyan;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .glow-btn:hover { background: cyan; color: black; box-shadow: 0 0 15px cyan; }
+        .maker-footer {
+            background: linear-gradient(145deg, #0a111f, #02070e);
+            border-radius: 48px;
+            padding: 30px;
+            margin: 40px 0;
+            border-top: 3px solid cyan;
+        }
+        .fps-digital {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: #000000cc;
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: bold;
+            border: 1px solid cyan;
+        }
+        /* Key Overlay */
+        .key-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s;
+        }
+        .key-container {
+            background: linear-gradient(145deg, #0a1424, #02060c);
+            border-radius: 60px;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid rgba(0, 255, 255, 0.6);
+            box-shadow: 0 0 60px rgba(0, 255, 255, 0.3);
+            animation: borderGlow 1.5s infinite alternate;
+        }
+        @keyframes borderGlow {
+            from { box-shadow: 0 0 10px cyan; border-color: cyan; }
+            to { box-shadow: 0 0 50px #0ff; border-color: #fff; }
+        }
+        .key-container input {
+            width: 100%;
+            padding: 18px;
+            background: #07121e;
+            border: 2px solid #0ff;
+            border-radius: 50px;
+            color: #0ff;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 25px 0;
+        }
+        .key-container button {
+            background: linear-gradient(90deg, #0ff, #0a8);
+            border: none;
+            color: black;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 50px;
+            width: 100%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+        @media (max-width: 700px) { .grid-nexus { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- KEY OVERLAY -->
+<div id="keyOverlay" class="key-overlay">
+    <div class="key-container">
+        <i class="fas fa-microchip" style="font-size: 55px; color: #0ff;"></i>
+        <h2 style="font-family: Orbitron; margin: 15px 0;">❄️ NEXUS WINTER ❄️</h2>
+        <p>Nhập KEY để kích hoạt Anti-Ban + Tool Suite</p>
+        <input type="text" id="licenseKey" placeholder="KEY: IOSVIP-DAY-xxx">
+        <button id="submitKeyBtn"><i class="fas fa-unlock-alt"></i> UNLOCK NEXUS</button>
+        <div id="keyError" style="color:#ff6666; margin-top: 12px;"></div>
+        <div style="margin-top: 16px;">✅ Key demo: VIP2025 | IOSVIP-DAY | 0373370972 | TANMASTER</div>
+    </div>
+</div>
+
+<div id="mainContent" class="main-content">
+    <div class="container">
+        <!-- Security & Risk -->
+        <div class="security-bar">
+            <div class="risk-badge"><i class="fas fa-skull-crossbones"></i> <strong>⚠️ RISK LEVEL: EXTREME ⚠️</strong> | BAN ACC VĨNH VIỄN NẾU BỊ PHÁT HIỆN. ANTI-BAN ĐANG HOẠT ĐỘNG</div>
+            <div class="anti-badge"><i class="fas fa-shield-hog" style="font-size: 2rem;"></i> <span><strong>ANTI-CHEAT BYPASS v5.0</strong><br>Kernel Spoof | Process Hiding</span> <span id="acStatus" style="background:#0ff22d; padding:4px 12px; border-radius: 40px;">🟢 PROTECTED</span></div>
+        </div>
+        <div class="header-glow">
+            <h1 style="font-family: Orbitron;">❄️ IOSVIP-DAY-SNOW ❄️</h1>
+            <div><i class="fas fa-tachometer-alt"></i> 240Hz+ | <span id="pingStat">0ms</span> | <span id="sessionId">WINTER EDITION</span></div>
+        </div>
+
+        <!-- HÀNG 1: AIM PREDICTION + DRAG AIM + MAGIC BULLET -->
+        <div class="grid-nexus">
+            <div class="nexus-card">
+                <i class="fas fa-chart-line" style="font-size: 2rem; color:#0ff;"></i>
+                <h3>AIM PREDICTION 🔮</h3>
+                <p>Đoán trước đường di chuyển, tăng tỷ lệ trúng đạn khi kẻ địch chạy.</p>
+                <div class="toggle-switch"><span>Prediction Aim</span><div class="toggle-btn" id="predictToggle"><div class="circle active"></div></div></div>
+                <div class="slider-ui"><span>Dự đoán (ms)</span><input type="range" id="predMs" min="0" max="400" value="180"><span id="predVal">180ms</span></div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-arrows-up-down-left-right"></i>
+                <h3>AIM DRAG PRO</h3>
+                <div class="toggle-switch"><span>Drag Aim</span><div class="toggle-btn" id="dragToggle"><div class="circle active"></div></div></div>
+                <div><span>Cường độ kéo</span><input type="range" id="dragIntensity" min="0" max="100" value="72"><span id="dragVal">72%</span></div>
+                <div><span>Độ bám dính</span><input type="range" id="dragStick" min="0" max="100" value="55"><span id="stickVal">55%</span></div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-magic"></i>
+                <h3>MAGIC BULLET ✨</h3>
+                <p>Đạn xuyên tường, tự động tìm mục tiêu (SIÊU RISK)</p>
+                <div class="toggle-switch"><span>Magic Bullet</span><div class="toggle-btn" id="magicToggle"><div class="circle"></div></div></div>
+                <div class="toggle-switch"><span>Chỉ headshot</span><div class="toggle-btn" id="magicHS"><div class="circle active"></div></div></div>
+            </div>
+        </div>
+
+        <!-- HÀNG 2: TRIGGERBOT + SILENT AIM + SKIN CHANGER + LOOT FILTER -->
+        <div class="grid-nexus">
+            <div class="nexus-card">
+                <i class="fas fa-bolt"></i>
+                <h3>TRIGGERBOT X</h3>
+                <div class="toggle-switch"><span>Triggerbot</span><div class="toggle-btn" id="triggerToggle"><div class="circle"></div></div></div>
+                <div><span>Delay (ms)</span><input type="range" id="triggerDelay" min="0" max="300" value="18"><span id="delayVal">18ms</span></div>
+                <select id="triggerMode" style="width:100%; background:#07121c; border:1px solid cyan; border-radius:40px; padding:8px; margin-top:8px;">
+                    <option>Bắn khi ngắm vào địch</option>
+                    <option>Bắn khi crosshair đổi màu</option>
+                    <option>Auto bắn toàn bộ</option>
+                </select>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-ear-deaf"></i>
+                <h3>SILENT AIM + NO RECOIL</h3>
+                <div class="toggle-switch"><span>Silent Aim</span><div class="toggle-btn" id="silentToggle"><div class="circle"></div></div></div>
+                <div class="toggle-switch"><span>No Recoil/Spread</span><div class="toggle-btn" id="recoilToggle"><div class="circle active"></div></div></div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-palette"></i>
+                <h3>SKIN CHANGER & LOOT</h3>
+                <div class="toggle-switch"><span>Skin Changer (Local)</span><div class="toggle-btn" id="skinToggle"><div class="circle active"></div></div></div>
+                <select id="skinSelect" style="width:100%; background:#07121c; border-radius:40px; padding:8px;">
+                    <option>Dragon Lore AWP</option><option>Karambit Fade</option><option>Asiimov</option><option>Neon Rider</option>
+                </select>
+                <div class="toggle-switch"><span>Loot Filter (tự nhặt)</span><div class="toggle-btn" id="lootToggle"><div class="circle"></div></div></div>
+            </div>
+        </div>
+
+        <!-- HÀNG 3: ANTI-BAN NÂNG CẤP + PROFILE + FPS/240Hz -->
+        <div class="grid-nexus">
+            <div class="nexus-card">
+                <i class="fas fa-shield-virus"></i>
+                <h3>ANTI-BAN XTREME</h3>
+                <div class="toggle-switch"><span>Chống phát hiện</span><div class="toggle-btn" id="antibanToggle"><div class="circle active"></div></div></div>
+                <div class="toggle-switch"><span>Chế độ ẩn danh</span><div class="toggle-btn" id="stealthToggle"><div class="circle active"></div></div></div>
+                <button id="spoofBtn" class="glow-btn"><i class="fas fa-id-card"></i> SPOOF HWID + CLEANER</button>
+                <div id="spoofMsg" style="font-size:11px; margin-top:8px;">✅ HWID đã được ẩn</div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-database"></i>
+                <h3>PROFILE MANAGER</h3>
+                <button id="saveProfileBtn" class="glow-btn"><i class="fas fa-save"></i> LƯU CÀI ĐẶT</button>
+                <button id="loadProfileBtn" class="glow-btn"><i class="fas fa-upload"></i> TẢI PROFILE</button>
+                <div id="profileMsg" style="margin-top:8px; text-align:center;">Chưa lưu profile</div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-charging-station"></i>
+                <h2>FPS BOOST + 240Hz</h2>
+                <button id="boostFpsBtn" class="glow-btn">🚀 KÍCH HOẠT FPS BOOST</button>
+                <div id="fpsStatus" class="fps-digital">FPS: 165Hz</div>
+                <button id="hz240Btn" class="glow-btn" style="margin-top:8px;">🖥️ 240Hz MODE</button>
+                <div id="hzStatus">⚡ Màn hình: 144Hz</div>
+            </div>
+        </div>
+
+        <!-- Radar + Humanized AI -->
+        <div class="grid-nexus">
+            <div class="nexus-card">
+                <i class="fas fa-radar"></i>
+                <h3>RADAR PLUS</h3>
+                <div class="toggle-switch"><span>Radar cảnh báo</span><div class="toggle-btn" id="radarToggle"><div class="circle"></div></div></div>
+                <div id="radarMsg">📡 Chưa phát hiện kẻ địch</div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-brain"></i>
+                <h3>HUMANIZED AI</h3>
+                <div class="toggle-switch"><span>AI Aim Assist</span><div class="toggle-btn" id="humanToggle"><div class="circle active"></div></div></div>
+                <div><span>Randomness</span><input type="range" id="randomSlider" min="0" max="40" value="15"><span id="randPercent">15%</span></div>
+            </div>
+            <div class="nexus-card">
+                <i class="fas fa-broom"></i>
+                <h3>LOG CLEANER</h3>
+                <button id="cleanerBtn" class="glow-btn"><i class="fas fa-trash-alt"></i> XÓA DẤU VẾT</button>
+                <div id="cleanMsg">🧹 Log sạch</div>
+            </div>
+        </div>
+
+        <!-- MAKER SECTION - Nguyễn Phước Tân -->
+        <div class="maker-footer">
+            <div style="display: flex; gap:20px; align-items:center; flex-wrap:wrap;">
+                <i class="fas fa-crown" style="font-size: 55px; color: gold;"></i>
+                <div><h2 style="font-family: Orbitron;">Nguyễn Phước Tân</h2><span>"Legendary Coder & Tool Maker ❄️ Winter Edition"</span></div>
+            </div>
+            <p style="margin: 20px 0; line-height: 1.6;">Nguyễn Phước Tân – cái tên được nhiều anh em trong cộng đồng game và công nghệ biết đến như một “ông trùm” chuyên make đủ loại code, tool và project cực chất. Với niềm đam mê lập trình, nghiên cứu hệ thống và phát triển các dạng tool hỗ trợ, Tân luôn mang đến sản phẩm chất lượng. 📌 Uy tín tạo nên thương hiệu – Chất lượng đi đôi với sự hài lòng. ☎️ Liên hệ / Mua tool: 0373370972 (Zalo/Phone)</p>
+        </div>
+        <footer style="text-align:center; padding:20px; opacity:0.7;">© 2025 IOSVIP-DAY SNOWFALL | Hiệu ứng tuyết rơi | Nhạc nền tích hợp sẵn</footer>
+    </div>
+</div>
+
+<!-- MUSIC CONTROL - Nhạc nền (không cần file MP3, dùng Web Audio API tạo nhạc nền chill) -->
+<div class="music-control" id="musicToggleBtn">
+    <i class="fas fa-music"></i> <span id="musicText">🔊 Bật nhạc nền</span>
+</div>
+
+<script>
+    // ========== NHẠC NỀN (SỬ DỤNG WEB AUDIO API - TẠO NHẠC CHILL, KHÔNG CẦN FILE MP3) ==========
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+    
+    function initAudio() {
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // Tạo một bộ dao động đơn giản làm nhạc nền (lofi chill)
+        function playBackgroundMusic() {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.15;
+            gainNode.connect(audioCtx.destination);
+            
+            // Tạo một nốt nhạc ngẫu nhiên trong thang âm C
+            const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88];
+            const randomNote = notes[Math.floor(Math.random() * notes.length)];
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = randomNote;
+            osc.connect(gainNode);
+            osc.start();
+            osc.stop(now + 0.4);
+        }
+        
+        if (musicInterval) clearInterval(musicInterval);
+        musicInterval = setInterval(() => {
+            if (isMusicPlaying && audioCtx && audioCtx.state !== 'closed') {
+                playBackgroundMusic();
+            }
+        }, 600);
+    }
+    
+    const musicBtn = document.getElementById('musicToggleBtn');
+    const musicTextSpan = document.getElementById('musicText');
+    musicBtn.addEventListener('click', () => {
+        if (!audioCtx) {
+            initAudio();
+        }
+        if (isMusicPlaying) {
+            isMusicPlaying = false;
+            musicTextSpan.innerHTML = "🔇 Tắt nhạc";
+            if (musicInterval) clearInterval(musicInterval);
+            musicInterval = null;
+            if (audioCtx) audioCtx.close().then(() => { audioCtx = null; });
+        } else {
+            isMusicPlaying = true;
+            musicTextSpan.innerHTML = "🎵 Đang phát nhạc";
+            initAudio();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+    });
+    
+    // ========== HIỆU ỨNG TUYẾT RƠI ==========
+    function createSnowflake() {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.innerHTML = ['❄️', '❄️', '❄️', '❄️', '✨', '❄️'][Math.floor(Math.random() * 6)];
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        snowflake.style.animationDuration = (Math.random() * 5 + 4) + 's';
+        snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+        document.body.appendChild(snowflake);
+        setTimeout(() => { snowflake.remove(); }, 8000);
+    }
+    setInterval(createSnowflake, 180);
+    
+    // ========== KEY VALIDATION ==========
+    const keyOverlay = document.getElementById('keyOverlay');
+    const mainDiv = document.getElementById('mainContent');
+    const submitBtn = document.getElementById('submitKeyBtn');
+    const keyInput = document.getElementById('licenseKey');
+    const keyErr = document.getElementById('keyError');
+    const validKeys = ["VIP2025", "IOSVIP-DAY", "0373370972", "TANMASTER", "tanpro", "snow2025"];
+    function checkKey() {
+        let k = keyInput.value.trim();
+        if(validKeys.includes(k) || k.startsWith("IOSVIP-DAY")) {
+            keyOverlay.style.display = "none";
+            mainDiv.style.display = "block";
+            setTimeout(() => mainDiv.style.opacity = "1", 30);
+            showToast("❄️ KEY NEXUS WINTER ACCEPTED! Anti-Ban + Tuyết rơi kích hoạt.");
+        } else { keyErr.innerText = "❌ KEY SAI! Thử: VIP2025 / IOSVIP-DAY / 0373370972"; }
+    }
+    submitBtn.onclick = checkKey;
+    keyInput.onkeypress = e => { if(e.key === 'Enter') checkKey(); };
+    function showToast(msg) {
+        let t = document.createElement('div');
+        t.innerText = msg;
+        t.style.position = 'fixed'; t.style.bottom = '80px'; t.style.right = '20px';
+        t.style.background = '#0a142fe0'; t.style.backdropFilter = 'blur(10px)';
+        t.style.borderLeft = '4px solid cyan'; t.style.padding = '10px 20px';
+        t.style.borderRadius = '30px'; t.style.zIndex = '9999'; t.style.color = '#0ff';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2000);
+    }
+    
+    // TOGGLE HELPER
+    function makeToggle(id, defaultActive=false) {
+        let el = document.getElementById(id);
+        if(!el) return;
+        if(defaultActive) el.classList.add('active');
+        el.addEventListener('click', () => { el.classList.toggle('active'); showToast(`${id} ${el.classList.contains('active') ? 'BẬT' : 'TẮT'}`); });
+    }
+    makeToggle('predictToggle', true);
+    makeToggle('dragToggle', true);
+    makeToggle('magicToggle', false);
+    makeToggle('triggerToggle', false);
+    makeToggle('silentToggle', false);
+    makeToggle('recoilToggle', true);
+    makeToggle('skinToggle', true);
+    makeToggle('lootToggle', false);
+    makeToggle('antibanToggle', true);
+    makeToggle('stealthToggle', true);
+    makeToggle('radarToggle', false);
+    makeToggle('humanToggle', true);
+    makeToggle('magicHS', true);
+    
+    // SLIDERS
+    const predSlide = document.getElementById('predMs'); const predVal = document.getElementById('predVal');
+    predSlide.oninput = () => predVal.innerText = predSlide.value + "ms";
+    const dragIntensity = document.getElementById('dragIntensity'); const dragVal = document.getElementById('dragVal');
+    dragIntensity.oninput = () => dragVal.innerText = dragIntensity.value + "%";
+    const dragStick = document.getElementById('dragStick'); const stickVal = document.getElementById('stickVal');
+    dragStick.oninput = () => stickVal.innerText = dragStick.value + "%";
+    const triggerDelaySlide = document.getElementById('triggerDelay'); const delayVal = document.getElementById('delayVal');
+    triggerDelaySlide.oninput = () => delayVal.innerText = triggerDelaySlide.value + "ms";
+    const randomSlider = document.getElementById('randomSlider'); const randPercent = document.getElementById('randPercent');
+    randomSlider.oninput = () => randPercent.innerText = randomSlider.value + "%";
+    
+    // FPS & 240Hz
+    let fpsBoost = false; const fpsBtn = document.getElementById('boostFpsBtn'); const fpsDiv = document.getElementById('fpsStatus');
+    fpsBtn.onclick = () => { fpsBoost = !fpsBoost; fpsDiv.innerHTML = fpsBoost ? "🚀 FPS: 310+ (Boosted)" : "FPS: 165Hz"; showToast(`FPS Boost ${fpsBoost?'ON':'OFF'}`); };
+    let hzActive = false; const hzBtn = document.getElementById('hz240Btn'); const hzStatusDiv = document.getElementById('hzStatus');
+    hzBtn.onclick = () => { hzActive = !hzActive; hzStatusDiv.innerHTML = hzActive ? "✨ 240Hz MODE ACTIVE ✨" : "⚡ Màn hình: 144Hz"; showToast(`240Hz ${hzActive?'BẬT':'TẮT'}`); };
+    
+    // Spoof + Cleaner
+    document.getElementById('spoofBtn').onclick = () => { document.getElementById('spoofMsg').innerHTML = `🔄 HWID mới: ${Math.random().toString(36).substring(2,10).toUpperCase()} (đã spoof)`; showToast("Spoof thành công! Chống band."); };
+    document.getElementById('cleanerBtn').onclick = () => { document.getElementById('cleanMsg').innerHTML = "🧹 Đã xóa logs & registry ảo!"; showToast("Dấu vết đã được xóa sạch."); };
+    
+    // Profile Saver
+    let savedSettings = {};
+    document.getElementById('saveProfileBtn').onclick = () => { savedSettings = { fpsBoost, hzActive, drag: dragIntensity.value }; document.getElementById('profileMsg').innerHTML = "✅ Profile đã lưu!"; showToast("Đã lưu cài đặt."); };
+    document.getElementById('loadProfileBtn').onclick = () => { if(savedSettings.fpsBoost !== undefined) { fpsBoost = savedSettings.fpsBoost; fpsDiv.innerHTML = fpsBoost ? "🚀 FPS: 310+ (Boosted)" : "FPS: 165Hz"; dragIntensity.value = savedSettings.drag; dragVal.innerText = savedSettings.drag+"%"; showToast("Đã tải profile!"); } else showToast("Chưa có profile lưu."); };
+    
+    // Radar simulation
+    const radarMsgSpan = document.getElementById('radarMsg');
+    setInterval(() => { if(document.getElementById('radarToggle')?.classList.contains('active')) { radarMsgSpan.innerHTML = Math.random() > 0.6 ? "⚠️ Kẻ địch cách 10m (phía trước)" : "📡 Khu vực an toàn"; } else radarMsgSpan.innerHTML = "📡 Radar đang tắt"; }, 3000);
+    
+    // Fake ping & session
+    setInterval(() => { document.getElementById('pingStat').innerHTML = Math.floor(Math.random() * 5) + "ms"; }, 2000);
+    document.getElementById('sessionId').innerHTML = "❄️ SNOW-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+    
+    // Trigger mode & skin change demo
+    document.getElementById('triggerMode').onchange = (e) => showToast(`Trigger mode: ${e.target.value}`);
+    document.getElementById('skinSelect').onchange = (e) => showToast(`Skin changed to ${e.target.value} (local only)`);
+</script>
+</body>
+</html>
