@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <!-- ══ WEBCLIP PAYLOAD ══ -->
+            <key>PayloadType</key>
+            <string>com.apple.webClip.managed</string>
+
+            <key>PayloadIdentifier</key>
+            <string>com.nexserv.webclip.home</string>
+
+            <key>PayloadUUID</key>
+            <string>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</string>
+
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+
+            <!-- ══ WEBCLIP SETTINGS ══ -->
+
+            <!-- 🔗 URL trang web của bạn — thay bằng link thật khi deploy -->
+            <key>URL</key>
+            <string>https://nexserv.vn</string>
+
+            <!-- 📛 Tên hiện trên màn hình home -->
+            <key>Label</key>
+            <string>NexServ</string>
+
+            <!-- 🖼️ Icon dạng base64 PNG 180×180 (màu vàng-đen phù hợp thương hiệu) -->
+            <key>Icon</key>
+            <data>
+            iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAApSH1xAAAACXBIWXMAAAsTAAALEwEAmpwY
+            AAAB4klEQVR4nO3BMQEAAADCoPVP7WsIoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAMBuAABHgAAAABJRU5ErkJggg==
+            </data>
+
+            <!-- Mở như full-screen app, không hiện thanh Safari -->
+            <key>FullScreen</key>
+            <true/>
+
+            <!-- Cho phép xóa profile -->
+            <key>IsRemovable</key>
+            <true/>
+        </dict>
+    </array>
+
+    <!-- ══ PROFILE METADATA ══ -->
+    <key>PayloadDisplayName</key>
+    <string>NexServ Webclip</string>
+
+    <key>PayloadDescription</key>
+    <string>Thêm NexServ vào màn hình chính của bạn như một ứng dụng.</string>
+
+    <key>PayloadIdentifier</key>
+    <string>com.nexserv.profile</string>
+
+    <key>PayloadUUID</key>
+    <string>F1E2D3C4-B5A6-7890-FEDC-BA9876543210</string>
+
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+
+    <key>PayloadType</key>
+    <string>Configuration</string>
+
+    <key>PayloadOrganization</key>
+    <string>NexServ</string>
+</dict>
+</plist>
